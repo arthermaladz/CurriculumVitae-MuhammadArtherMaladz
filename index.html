@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>Muhammad Arther Maladz — Mahasiswa Bisnis Digital | Data, UI/UX &amp; Digital Marketing</title>
+  <meta name="description" content="Portofolio Muhammad Arther Maladz, mahasiswa Bisnis Digital dengan keahlian data, UI/UX, dan Digital Marketing. Lihat proyek &amp; pengalaman terbaru.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Muhammad Arther Maladz — Digital Business Portfolio">
+  <meta property="og:description" content="Mengubah data dan riset UI/UX menjadi strategi digital marketing yang terukur.">
+  <meta property="og:image" content="assets/foto-profil.jpg">
+  <meta property="og:locale" content="id_ID">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Design tokens */
+    :root {
+      color-scheme: light;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #526179;
+      --paper: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #edf2fb;
+      --line: #dce4f0;
+      --accent: #2563eb;
+      --accent-strong: #1d4ed8;
+      --accent-soft: #e7efff;
+      --green: #10b981;
+      --shadow: 0 24px 70px rgba(15, 23, 42, .08);
+      --font-body: "DM Sans", sans-serif;
+      --font-display: "Manrope", sans-serif;
+      --radius: 22px;
+      --page: 1160px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #edf3ff;
+      --ink-soft: #d4dfef;
+      --muted: #a7b6cc;
+      --paper: #0b1220;
+      --surface: #111c2e;
+      --surface-soft: #17243a;
+      --line: #293950;
+      --accent: #79a7ff;
+      --accent-strong: #a5c3ff;
+      --accent-soft: #1b3155;
+      --green: #52d2a3;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .24);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 16px/1.65 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; }
+    [hidden] { display: none !important; }
+    ::selection { background: var(--accent); color: #fff; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .skip-link {
+      position: absolute;
+      z-index: 20;
+      top: 10px;
+      left: 10px;
+      transform: translateY(-160%);
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: var(--surface);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .wrap { width: min(var(--page), calc(100% - 48px)); margin-inline: auto; }
+
+    /* Header and navigation */
+    .site-header { padding: 23px 0 0; }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: .94rem;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: .77rem;
+      letter-spacing: .01em;
+    }
+    .header-actions { display: flex; align-items: center; gap: 9px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 29px); }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .icon-button, .language-button {
+      min-width: 40px;
+      height: 40px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .language-button { min-width: 46px; font-size: .75rem; font-weight: 800; }
+    .icon-button:hover, .language-button:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr);
+      align-items: center;
+      gap: clamp(32px, 7vw, 95px);
+      min-height: 635px;
+      padding-block: 74px 92px;
+    }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 70px;
+      left: -100px;
+      width: 360px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, .09), transparent 68%);
+      content: "";
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 19px;
+      color: var(--accent);
+      font-size: .77rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 2px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--font-display); }
+    h1 {
+      max-width: 700px;
+      margin-bottom: 20px;
+      font-size: clamp(2.7rem, 6vw, 5.2rem);
+      font-weight: 800;
+      letter-spacing: -.075em;
+      line-height: 1.04;
+    }
+    h1 .name-accent { color: var(--accent); }
+    .hero-tagline {
+      min-height: 4.2em;
+      max-width: 650px;
+      margin-bottom: 18px;
+      color: var(--ink-soft);
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2vw, 1.34rem);
+      font-weight: 600;
+      letter-spacing: -.025em;
+      line-height: 1.6;
+    }
+    .typed-text { color: var(--accent); }
+    .typed-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 3px;
+      transform: translateY(2px);
+      background: var(--accent);
+      animation: blink .8s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-copy {
+      max-width: 540px;
+      margin-bottom: 27px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 9px 18px; margin: 0 0 30px; }
+    .meta-item { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-soft); font-size: .86rem; font-weight: 600; }
+    .meta-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid var(--accent);
+      border-radius: 13px;
+      padding: 0 19px;
+      background: var(--accent);
+      color: #fff;
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--accent-strong); }
+    .button-secondary { border-color: var(--line); background: var(--surface); color: var(--ink); }
+    .button-secondary:hover { border-color: var(--accent); background: var(--surface); color: var(--accent); }
+    .portrait-column { position: relative; display: grid; place-items: center; }
+    .portrait-orbit {
+      position: absolute;
+      width: min(100%, 410px);
+      aspect-ratio: 1;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      transform: scale(1.13);
+    }
+    .portrait-orbit::after {
+      position: absolute;
+      top: 14%;
+      right: 8%;
+      width: 13px;
+      aspect-ratio: 1;
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      background: var(--green);
+      content: "";
+    }
+    .portrait-frame {
+      position: relative;
+      width: min(100%, 350px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      padding: 7px;
+      background: linear-gradient(145deg, var(--accent), #65b6db 54%, var(--green));
+      box-shadow: var(--shadow);
+    }
+    .portrait-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border: 5px solid var(--paper);
+      border-radius: 50%;
+      background: var(--surface-soft);
+    }
+    .portrait-inner img { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: linear-gradient(145deg, var(--accent), #65b6db 58%, var(--green));
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 3.8rem;
+      font-weight: 800;
+      letter-spacing: -.08em;
+    }
+    .portrait-frame.no-image .portrait-inner img { display: none; }
+    .portrait-frame.no-image .portrait-fallback { display: grid; }
+    .portrait-note {
+      position: absolute;
+      right: -17px;
+      bottom: 20px;
+      max-width: 185px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px 15px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--ink-soft);
+      font-size: .76rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .portrait-note strong { display: block; color: var(--accent); font-family: var(--font-display); font-size: 1.1rem; }
+
+    /* Shared section layout */
+    .section { padding-block: 89px; }
+    .section-tint { background: var(--surface); }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+    .section-heading .eyebrow { margin-bottom: 12px; }
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -.065em;
+      line-height: 1.13;
+    }
+    .section-intro { max-width: 460px; margin-bottom: 2px; color: var(--muted); font-size: .95rem; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(23px, 4vw, 34px);
+      background: var(--surface);
+    }
+    .about-copy { color: var(--ink-soft); font-size: 1.02rem; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .education-list { display: grid; gap: 21px; }
+    .education-item { position: relative; padding-left: 20px; }
+    .education-item::before { position: absolute; top: 8px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); content: ""; }
+    .education-item + .education-item { border-top: 1px solid var(--line); padding-top: 18px; }
+    .education-item + .education-item::before { top: 26px; }
+    .education-date { margin-bottom: 5px; color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .education-item h3 { margin-bottom: 4px; font-size: 1rem; letter-spacing: -.025em; }
+    .education-item p { margin-bottom: 0; color: var(--muted); font-size: .85rem; }
+
+    /* Skills */
+    .skills-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; }
+    .skills-panel h3, .tools-panel h3 { margin-bottom: 22px; font-size: 1.12rem; letter-spacing: -.035em; }
+    .skill-list { display: grid; gap: 19px; }
+    .skill-topline { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: var(--ink-soft); font-size: .88rem; font-weight: 700; }
+    .skill-level { color: var(--muted); font-size: .75rem; font-weight: 600; }
+    .skill-track { height: 7px; overflow: hidden; border-radius: 10px; background: var(--surface-soft); }
+    .skill-fill { width: var(--level); height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #60a5fa); transform-origin: left; }
+    .tools-block + .tools-block { margin-top: 25px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .tools-label { margin-bottom: 12px; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 7px 11px; background: var(--surface-soft); color: var(--ink-soft); font-size: .78rem; font-weight: 600; }
+
+    /* Projects */
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; }
+    .project-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .project-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow); }
+    .project-art {
+      position: relative;
+      display: grid;
+      height: 195px;
+      overflow: hidden;
+      place-items: center;
+      background: linear-gradient(145deg, #eaf1ff, #f8fbff);
+    }
+    html[data-theme="dark"] .project-art { background: linear-gradient(145deg, #1a2e4d, #17243a); }
+    .project-art::before, .project-art::after { position: absolute; border-radius: 50%; content: ""; }
+    .project-art::before { top: -50px; right: -20px; width: 170px; aspect-ratio: 1; background: rgba(37, 99, 235, .1); }
+    .project-art::after { bottom: -90px; left: -35px; width: 190px; aspect-ratio: 1; border: 1px solid rgba(37, 99, 235, .19); }
+    .art-label {
+      position: absolute;
+      z-index: 2;
+      top: 14px;
+      left: 14px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: rgba(255,255,255,.76);
+      color: #334155;
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .mock-window {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: 72%;
+      min-height: 118px;
+      flex-direction: column;
+      gap: 11px;
+      border: 1px solid rgba(15, 23, 42, .09);
+      border-radius: 15px;
+      padding: 14px;
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 14px 32px rgba(15,23,42,.12);
+      color: #0f172a;
+    }
+    .mock-top { display: flex; align-items: center; justify-content: space-between; }
+    .mock-title { font-family: var(--font-display); font-size: .7rem; font-weight: 800; }
+    .mock-dots { display: flex; gap: 4px; }
+    .mock-dots i { width: 5px; height: 5px; border-radius: 50%; background: #cbd5e1; }
+    .nutrition-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .nutrition-stats span { height: 35px; border-radius: 8px; background: #eef4ff; }
+    .nutrition-stats span:nth-child(2) { background: #e7f8ef; }
+    .nutrition-stats span:nth-child(3) { background: #fff4dc; }
+    .food-row { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: .53rem; }
+    .food-row i { width: 21px; height: 21px; border-radius: 7px; background: #dbeafe; }
+    .coffee-art { background: linear-gradient(140deg, #f6eee7, #fffaf5); }
+    html[data-theme="dark"] .coffee-art { background: linear-gradient(140deg, #392d29, #282229); }
+    .coffee-art::before { background: rgba(166, 112, 74, .13); }
+    .coffee-cup {
+      position: relative;
+      z-index: 1;
+      width: 91px;
+      height: 81px;
+      border: 7px solid #fff;
+      border-radius: 10px 10px 35px 35px;
+      background: linear-gradient(160deg, #b97848, #5b3325);
+      box-shadow: 0 15px 25px rgba(71, 44, 32, .2);
+    }
+    .coffee-cup::before { position: absolute; top: 10px; right: -28px; width: 26px; height: 31px; border: 6px solid #fff; border-left: 0; border-radius: 0 18px 18px 0; content: ""; }
+    .coffee-cup::after { position: absolute; top: -22px; left: 16px; width: 35px; height: 25px; border: 2px solid rgba(255,255,255,.75); border-bottom: 0; border-radius: 50%; content: ""; }
+    .finance-art { background: linear-gradient(140deg, #e9f8f2, #f8fffb); }
+    html[data-theme="dark"] .finance-art { background: linear-gradient(140deg, #1b3934, #172a33); }
+    .finance-art::before { background: rgba(16, 185, 129, .13); }
+    .finance-window { width: 74%; min-height: 126px; }
+    .finance-summary { display: flex; justify-content: space-between; align-items: end; }
+    .finance-total { color: #64748b; font-size: .55rem; }
+    .finance-total strong { display: block; color: #0f172a; font-family: var(--font-display); font-size: .9rem; }
+    .finance-bars { display: flex; height: 40px; align-items: end; gap: 6px; }
+    .finance-bars i { flex: 1; border-radius: 4px 4px 1px 1px; background: #9de3c5; }
+    .finance-bars i:nth-child(1) { height: 43%; }
+    .finance-bars i:nth-child(2) { height: 72%; }
+    .finance-bars i:nth-child(3) { height: 54%; }
+    .finance-bars i:nth-child(4) { height: 91%; background: #34c58b; }
+    .finance-bars i:nth-child(5) { height: 66%; }
+    .project-content { padding: 22px 21px 20px; }
+    .project-kicker { margin-bottom: 8px; color: var(--accent); font-size: .69rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .project-content h3 { margin-bottom: 10px; font-size: 1.12rem; letter-spacing: -.04em; line-height: 1.3; }
+    .project-content > p { min-height: 121px; margin-bottom: 15px; color: var(--muted); font-size: .83rem; }
+    .project-outcome { border-left: 2px solid var(--accent); margin: 0 0 17px; padding-left: 11px; color: var(--ink-soft); font-size: .77rem; font-weight: 600; }
+    .project-role { margin-bottom: 14px; color: var(--muted); font-size: .75rem; }
+    .project-role strong { color: var(--ink-soft); }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .project-link:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Experience and recognition */
+    .experience-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; }
+    .experience-card { display: grid; grid-template-columns: 32px 1fr; gap: 17px; }
+    .timeline-mark { position: relative; display: flex; justify-content: center; }
+    .timeline-mark::before { position: absolute; top: 8px; bottom: -8px; width: 1px; background: var(--line); content: ""; }
+    .timeline-mark::after { position: relative; z-index: 1; width: 11px; height: 11px; border: 3px solid var(--surface); border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); content: ""; }
+    .experience-date { margin: 0 0 7px; color: var(--accent); font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .experience-card h3 { margin-bottom: 3px; font-size: 1.08rem; letter-spacing: -.035em; }
+    .experience-org { margin-bottom: 17px; color: var(--muted); font-size: .85rem; }
+    .experience-points { display: grid; gap: 11px; margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: .86rem; }
+    .experience-points li::marker { color: var(--accent); }
+    .award-card { align-self: start; background: linear-gradient(150deg, var(--surface), var(--surface-soft)); }
+    .award-icon {
+      display: grid;
+      width: 47px;
+      aspect-ratio: 1;
+      place-items: center;
+      margin-bottom: 21px;
+      border-radius: 15px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.3rem;
+    }
+    .award-card h3 { margin-bottom: 9px; font-size: 1.08rem; letter-spacing: -.035em; }
+    .award-card p { margin-bottom: 16px; color: var(--muted); font-size: .85rem; }
+
+    /* Contact and footer */
+    .contact-section { padding-block: 84px 30px; }
+    .contact-panel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      padding: clamp(28px, 6vw, 60px);
+      background: #0f172a;
+      color: #f8fbff;
+    }
+    html[data-theme="dark"] .contact-panel { background: #090f1c; }
+    .contact-panel::after {
+      position: absolute;
+      top: -135px;
+      right: -70px;
+      width: 330px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 75px rgba(255,255,255,.025);
+      content: "";
+      pointer-events: none;
+    }
+    .contact-panel .eyebrow { color: #9fc0ff; }
+    .contact-panel h2 { max-width: 680px; margin-bottom: 14px; }
+    .contact-copy { max-width: 600px; margin-bottom: 27px; color: #c2cee0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-links a {
+      display: inline-flex;
+      min-height: 41px;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,.48);
+      border-radius: 11px;
+      padding: 0 13px;
+      color: #f8fbff;
+      font-size: .78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .contact-links a:hover { border-color: #9fc0ff; background: rgba(255,255,255,.08); }
+    .email-line { display: inline-block; margin: 19px 0 0; color: #f1f5f9; font-size: .88rem; text-decoration-color: rgba(241,245,249,.85); text-underline-offset: 4px; }
+    .site-footer { display: flex; justify-content: space-between; gap: 18px; padding-block: 25px; color: var(--muted); font-size: .76rem; }
+    .site-footer p { margin: 0; }
+    .footer-note { text-align: right; }
+
+    /* Reveal animation */
+    .js .reveal { opacity: 0; transform: translateY(17px); transition: opacity .65s ease, transform .65s ease; }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 900px) {
+      .header-row { flex-wrap: wrap; }
+      .header-actions { order: 2; }
+      .nav-links { order: 3; width: 100%; border-top: 1px solid var(--line); padding-top: 12px; }
+      .hero { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr); gap: 32px; padding-block: 74px 78px; }
+      .portrait-frame { width: min(100%, 300px); }
+      .portrait-orbit { width: min(100%, 350px); }
+      .portrait-note { right: -6px; bottom: 8px; }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-content > p { min-height: 0; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(var(--page), calc(100% - 36px)); }
+      .site-header { padding-top: 15px; }
+      .header-row { flex-wrap: wrap; gap: 14px; }
+      .brand { margin-right: auto; }
+      .header-actions { order: 2; }
+      .nav-links {
+        order: 3;
+        width: calc(100% + 36px);
+        margin-inline: -18px;
+        overflow-x: auto;
+        gap: 21px;
+        border-top: 1px solid var(--line);
+        padding: 12px 18px 4px;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { flex: 0 0 auto; font-size: .79rem; }
+      .hero { grid-template-columns: 1fr; gap: 39px; padding-block: 61px 67px; }
+      .hero-copy { max-width: 590px; }
+      .portrait-column { order: -1; }
+      .portrait-frame { width: min(69vw, 270px); }
+      .portrait-orbit { width: min(69vw, 315px); }
+      .portrait-note { right: max(0px, calc(50% - 175px)); bottom: 5px; }
+      .hero-tagline { min-height: 0; }
+      .section { padding-block: 68px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 13px; margin-bottom: 27px; }
+      .section-intro { max-width: 550px; }
+      .about-grid, .skills-layout, .experience-layout { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; gap: 15px; }
+      .project-art { height: 185px; }
+      .project-content { padding: 20px; }
+      .project-content > p { min-height: 0; }
+      .contact-section { padding-top: 65px; }
+      .contact-panel { border-radius: 22px; }
+      .site-footer { flex-direction: column; gap: 5px; }
+      .footer-note { text-align: left; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 30px); }
+      .nav-links { width: calc(100% + 30px); margin-inline: -15px; gap: 13px; padding-inline: 15px; }
+      .nav-links a { font-size: .73rem; }
+      .brand { font-size: .82rem; }
+      .brand-mark { width: 35px; }
+      h1 { font-size: clamp(2.5rem, 12vw, 3.1rem); }
+      .hero { padding-top: 52px; }
+      .hero-actions .button { flex: 1 1 100%; }
+      .portrait-frame { width: min(72vw, 250px); }
+      .portrait-orbit { width: min(72vw, 290px); }
+      .portrait-note { right: 0; max-width: 150px; font-size: .7rem; }
+      .panel { padding: 22px; }
+      .contact-links a { flex: 1 1 calc(50% - 10px); justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main"><span data-lang="id">Lewati ke konten</span><span data-lang="en" hidden>Skip to content</span></a>
+
+  <!-- Header and navigation -->
+  <header class="site-header wrap">
+    <div class="header-row">
+      <a class="brand" href="#top" aria-label="Muhammad Arther Maladz">
+        <span class="brand-mark" aria-hidden="true">MAM</span>
+        <span>MUHAMMAD ARTHER MALADZ</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama" data-label-id="Navigasi utama" data-label-en="Main navigation">
+        <a href="#about"><span data-lang="id">Tentang</span><span data-lang="en" hidden>About</span></a>
+        <a href="#skills"><span data-lang="id">Keahlian</span><span data-lang="en" hidden>Skills</span></a>
+        <a href="#projects"><span data-lang="id">Proyek</span><span data-lang="en" hidden>Projects</span></a>
+        <a href="#experience"><span data-lang="id">Pengalaman</span><span data-lang="en" hidden>Experience</span></a>
+        <a href="#contact"><span data-lang="id">Kontak</span><span data-lang="en" hidden>Contact</span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Aktifkan tema gelap" aria-pressed="false">◐</button>
+        <button class="language-button" id="language-toggle" type="button" aria-label="Switch language to English">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-content reveal">
+        <p class="eyebrow"><span data-lang="id">Strategi berbasis rasa ingin tahu</span><span data-lang="en" hidden>Curiosity-led strategy</span></p>
+        <h1 id="hero-title"><span data-lang="id">Halo, saya <span class="name-accent">Arther.</span></span><span data-lang="en" hidden>Hi, I'm <span class="name-accent">Arther.</span></span></h1>
+        <p class="hero-tagline">
+          <span class="sr-only" data-lang="id">Mahasiswa Bisnis Digital. Mengubah data dan riset UI/UX menjadi strategi Digital Marketing terukur.</span>
+          <span class="sr-only" data-lang="en" hidden>Digital Business student. Turning data and UI/UX research into measurable digital marketing strategies.</span>
+          <span data-lang="id">Mahasiswa Bisnis Digital — <span class="typed-text" id="typed-id" aria-hidden="true"></span><span class="typed-cursor" aria-hidden="true"></span></span>
+          <span data-lang="en" hidden>Digital Business student — <span class="typed-text" id="typed-en" aria-hidden="true"></span><span class="typed-cursor" aria-hidden="true"></span></span>
+        </p>
+        <p class="hero-copy">
+          <span data-lang="id">Saya menghubungkan ketajaman analisis dengan empati desain untuk menemukan strategi yang bukan hanya terlihat bagus, tetapi juga menggerakkan bisnis.</span>
+          <span data-lang="en" hidden>I connect analytical thinking with design empathy to find strategies that don't just look good, but move businesses forward.</span>
+        </p>
+        <div class="hero-meta">
+          <span class="meta-item"><span class="meta-dot" aria-hidden="true"></span><span data-lang="id">Mahasiswa Semester 3</span><span data-lang="en" hidden>3rd-semester student</span></span>
+          <span class="meta-item">⌖ <span data-lang="id">Kuningan, Jawa Barat</span><span data-lang="en" hidden>Kuningan, West Java</span></span>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#projects"><span data-lang="id">Jelajahi proyek</span><span data-lang="en" hidden>Explore projects</span><span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#contact"><span data-lang="id">Mari terhubung</span><span data-lang="en" hidden>Let's connect</span></a>
+        </div>
+      </div>
+      <div class="portrait-column reveal">
+        <div class="portrait-orbit" aria-hidden="true"></div>
+        <div class="portrait-frame" id="portrait-frame">
+          <div class="portrait-inner">
+            <img src="assets/foto-profil.jpg" alt="Foto Arther" width="845" height="768" fetchpriority="high">
+            <span class="portrait-fallback" aria-hidden="true">MAM</span>
+          </div>
+        </div>
+        <div class="portrait-note"><strong>Data × Design</strong><span data-lang="id">Riset yang bertemu pengalaman manusia.</span><span data-lang="en" hidden>Research meets human experience.</span></div>
+      </div>
+    </section>
+
+    <!-- About and education -->
+    <section class="section section-tint" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span data-lang="id">Di balik angka</span><span data-lang="en" hidden>Beyond the numbers</span></p><h2 id="about-title"><span data-lang="id">Tentang saya</span><span data-lang="en" hidden>About me</span></h2></div>
+          <p class="section-intro"><span data-lang="id">Membangun jembatan antara wawasan pengguna, produk digital, dan pertumbuhan yang terukur.</span><span data-lang="en" hidden>Bridging user insight, digital products, and measurable growth.</span></p>
+        </div>
+        <div class="about-grid">
+          <article class="panel about-copy reveal">
+            <p data-lang="id">Saya mahasiswa Bisnis Digital yang mengolah data mentah menjadi keputusan produk dan kampanye pemasaran. Saya memadukan analisis data, desain UI/UX, dan digital marketing untuk membaca perilaku pengguna lalu merancang produk yang menaikkan konversi.</p>
+            <p data-lang="en" hidden>I'm a Digital Business student who turns raw data into product decisions and marketing campaigns. I combine data analysis, UI/UX design, and digital marketing to understand user behavior and shape products that improve conversion.</p>
+            <p data-lang="id">Saat ini saya mencari kesempatan magang atau kolaborasi untuk menguji strategi berbasis riset di industri. Bagi saya, pertumbuhan bisnis yang baik menghubungkan angka analitis dengan empati desain—dari riset hingga eksekusi pasar.</p>
+            <p data-lang="en" hidden>I'm currently looking for an internship or collaboration to test research-led strategies in the industry. To me, meaningful business growth connects analytical insight with design empathy—from research through market execution.</p>
+          </article>
+          <article class="panel reveal" aria-label="Pendidikan" data-label-id="Pendidikan" data-label-en="Education">
+            <div class="education-list">
+              <div class="education-item">
+                <p class="education-date"><span data-lang="id">2025 — sekarang</span><span data-lang="en" hidden>2025 — present</span></p>
+                <h3>Universitas Kuningan</h3>
+                <p><span data-lang="id">Bisnis Digital · Angkatan 2025</span><span data-lang="en" hidden>Digital Business · Class of 2025</span></p>
+              </div>
+              <div class="education-item">
+                <p class="education-date">2021 — 2024</p>
+                <h3>SMA Negeri 1 Babelan</h3>
+                <p><span data-lang="id">Ilmu Pengetahuan Sosial (IPS)</span><span data-lang="en" hidden>Social Sciences</span></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span data-lang="id">Perangkat eksplorasi</span><span data-lang="en" hidden>My toolkit</span></p><h2 id="skills-title"><span data-lang="id">Keahlian</span><span data-lang="en" hidden>Skills</span></h2></div>
+          <p class="section-intro"><span data-lang="id">Fondasi yang terus saya asah—dari membaca data sampai merancang pengalaman digital.</span><span data-lang="en" hidden>Foundations I'm continually developing—from reading data to crafting digital experiences.</span></p>
+        </div>
+        <div class="skills-layout">
+          <article class="panel skills-panel reveal">
+            <h3><span data-lang="id">Hard skill</span><span data-lang="en" hidden>Hard skills</span></h3>
+            <div class="skill-list">
+              <div>
+                <div class="skill-topline"><span>Data Analysis</span><span class="skill-level"><span data-lang="id">Pemula</span><span data-lang="en" hidden>Beginner</span></span></div>
+                <div class="skill-track" role="progressbar" aria-label="Data Analysis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><div class="skill-fill" style="--level:35%"></div></div>
+              </div>
+              <div>
+                <div class="skill-topline"><span>UI/UX &amp; Visual Design</span><span class="skill-level"><span data-lang="id">Pemula</span><span data-lang="en" hidden>Beginner</span></span></div>
+                <div class="skill-track" role="progressbar" aria-label="UI/UX and Visual Design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><div class="skill-fill" style="--level:35%"></div></div>
+              </div>
+              <div>
+                <div class="skill-topline"><span>Web Development &amp; Prototyping</span><span class="skill-level"><span data-lang="id">Pemula</span><span data-lang="en" hidden>Beginner</span></span></div>
+                <div class="skill-track" role="progressbar" aria-label="Web Development and Prototyping" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><div class="skill-fill" style="--level:35%"></div></div>
+              </div>
+              <div>
+                <div class="skill-topline"><span>Digital Marketing &amp; Productivity</span><span class="skill-level"><span data-lang="id">Pemula</span><span data-lang="en" hidden>Beginner</span></span></div>
+                <div class="skill-track" role="progressbar" aria-label="Digital Marketing and Productivity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><div class="skill-fill" style="--level:35%"></div></div>
+              </div>
+            </div>
+          </article>
+          <article class="panel tools-panel reveal">
+            <h3><span data-lang="id">Ekosistem kerja</span><span data-lang="en" hidden>Working toolkit</span></h3>
+            <div class="tools-block">
+              <p class="tools-label"><span data-lang="id">Tools &amp; teknologi</span><span data-lang="en" hidden>Tools &amp; technology</span></p>
+              <div class="chip-list">
+                <span class="chip">Visual Studio Code</span><span class="chip">Figma</span><span class="chip">Excel</span><span class="chip">Python 3.11</span><span class="chip">Claude</span><span class="chip">Gemini AI</span><span class="chip">ChatGPT</span><span class="chip">Canva</span>
+              </div>
+            </div>
+            <div class="tools-block">
+              <p class="tools-label"><span data-lang="id">Soft skill</span><span data-lang="en" hidden>Soft skills</span></p>
+              <div class="chip-list">
+                <span class="chip"><span data-lang="id">Pemecahan Masalah</span><span data-lang="en" hidden>Problem Solving</span></span>
+                <span class="chip"><span data-lang="id">Adaptif &amp; Cepat Belajar</span><span data-lang="en" hidden>Adaptability &amp; Fast Learning</span></span>
+                <span class="chip"><span data-lang="id">Empati Pengguna</span><span data-lang="en" hidden>User Empathy</span></span>
+                <span class="chip"><span data-lang="id">Berpikir Analitis</span><span data-lang="en" hidden>Analytical Thinking</span></span>
+              </div>
+            </div>
+            <div class="tools-block">
+              <p class="tools-label"><span data-lang="id">Bahasa</span><span data-lang="en" hidden>Languages</span></p>
+              <div class="chip-list">
+                <span class="chip"><span data-lang="id">Bahasa Indonesia · Native</span><span data-lang="en" hidden>Indonesian · Native</span></span>
+                <span class="chip"><span data-lang="id">Bahasa Inggris · Basic</span><span data-lang="en" hidden>English · Basic</span></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section section-tint" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span data-lang="id">Dari ide ke produk</span><span data-lang="en" hidden>From ideas to products</span></p><h2 id="projects-title"><span data-lang="id">Proyek pilihan</span><span data-lang="en" hidden>Selected projects</span></h2></div>
+          <p class="section-intro"><span data-lang="id">Eksperimen produk digital yang berangkat dari kebutuhan pengguna dan berujung pada solusi yang bisa digunakan.</span><span data-lang="en" hidden>Digital product experiments that start with user needs and lead to useful solutions.</span></p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-art nutrition-art" role="img" aria-label="Pratinjau konsep dashboard NutriPulse" data-label-id="Pratinjau konsep dashboard NutriPulse" data-label-en="NutriPulse dashboard concept preview">
+              <span class="art-label"><span data-lang="id">Pratinjau konsep</span><span data-lang="en" hidden>Concept preview</span></span>
+              <div class="mock-window" aria-hidden="true">
+                <div class="mock-top"><span class="mock-title">nutripulse</span><span class="mock-dots"><i></i><i></i><i></i></span></div>
+                <div class="nutrition-stats"><span></span><span></span><span></span></div>
+                <div class="food-row"><i></i><span>Daily nutrition journal</span></div>
+              </div>
+            </div>
+            <div class="project-content">
+              <p class="project-kicker">Product design · Health tech</p>
+              <h3>Aplikasi Kalkulator Nutrisi — NutriPulse</h3>
+              <p><span data-lang="id">Web app untuk menghitung kalori, protein, karbohidrat, dan lemak berdasarkan porsi. Jurnal makan harian membantu pengguna memantau progres terhadap target gizinya.</span><span data-lang="en" hidden>A web app that estimates calories, protein, carbohydrates, and fat by serving size. A daily food journal helps users track progress toward their nutrition goals.</span></p>
+              <p class="project-outcome"><span data-lang="id">Database gizi 150+ makanan lokal dengan kalkulasi otomatis 4 makronutrien.</span><span data-lang="en" hidden>Nutrition database of 150+ local foods with automatic calculations for 4 macronutrients.</span></p>
+              <p class="project-role"><strong><span data-lang="id">Peran:</span><span data-lang="en" hidden>Role:</span></strong> UI/UX Designer &amp; Product Researcher · Stitch, VS Code, Claude</p>
+              <a class="project-link" href="https://github.com/arthermaladz/MuhammadArtherMaladz-Nutrition-Calculator-App-NutriPulse" target="_blank" rel="noopener noreferrer"><span data-lang="id">Lihat repositori</span><span data-lang="en" hidden>View repository</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-art coffee-art" role="img" aria-label="Pratinjau konsep pemesanan Kalandra Coffee" data-label-id="Pratinjau konsep pemesanan Kalandra Coffee" data-label-en="Kalandra Coffee ordering concept preview">
+              <span class="art-label"><span data-lang="id">Pratinjau konsep</span><span data-lang="en" hidden>Concept preview</span></span>
+              <div class="coffee-cup" aria-hidden="true"></div>
+            </div>
+            <div class="project-content">
+              <p class="project-kicker">Product design · E-commerce</p>
+              <h3>Aplikasi Pemesanan Kopi — Kalandra Coffee</h3>
+              <p><span data-lang="id">Pengalaman pemesanan dari pemilihan outlet dan kustomisasi minuman hingga pembayaran, pelacakan pesanan, pick-up, atau delivery. Program Kalandra Club menghadirkan poin, tier, stamp, dan voucher.</span><span data-lang="en" hidden>An end-to-end ordering experience—from outlet selection and drink customization to payment, order tracking, pick-up, or delivery. Kalandra Club adds points, tiers, stamps, and vouchers.</span></p>
+              <p class="project-outcome"><span data-lang="id">Alur end-to-end dengan 6 opsi kustomisasi, 3 metode pembayaran digital, dan pelacakan real-time.</span><span data-lang="en" hidden>End-to-end flow with 6 customization options, 3 digital payment methods, and real-time tracking.</span></p>
+              <p class="project-role"><strong><span data-lang="id">Peran:</span><span data-lang="en" hidden>Role:</span></strong> UI/UX Designer &amp; Product Researcher · Stitch, VS Code, Claude</p>
+              <a class="project-link" href="https://github.com/arthermaladz/MuhammadArtherMaladz-Kalandra-Coffee-App" target="_blank" rel="noopener noreferrer"><span data-lang="id">Lihat repositori</span><span data-lang="en" hidden>View repository</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-art finance-art" role="img" aria-label="Pratinjau konsep dashboard Business Financial" data-label-id="Pratinjau konsep dashboard Business Financial" data-label-en="Business Financial dashboard concept preview">
+              <span class="art-label"><span data-lang="id">Pratinjau konsep</span><span data-lang="en" hidden>Concept preview</span></span>
+              <div class="mock-window finance-window" aria-hidden="true">
+                <div class="mock-top"><span class="mock-title">business financial</span><span class="mock-dots"><i></i><i></i><i></i></span></div>
+                <div class="finance-summary"><span class="finance-total"><span data-lang="id">Arus kas</span><span data-lang="en" hidden>Cash flow</span><strong>Overview</strong></span><span class="finance-total">↗</span></div>
+                <div class="finance-bars"><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="project-content">
+              <p class="project-kicker">Product creation · Fintech</p>
+              <h3>Aplikasi Business Financial</h3>
+              <p><span data-lang="id">Konsep aplikasi pembukuan untuk UMKM yang kesulitan melacak untung-rugi, arus kas, serta utang-piutang melalui catatan manual atau spreadsheet.</span><span data-lang="en" hidden>A bookkeeping app concept for small businesses that struggle to track profit and loss, cash flow, and receivables through manual records or spreadsheets.</span></p>
+              <p class="project-outcome"><span data-lang="id">Merancang rekap arus kas, laporan untung-rugi real-time, dan pengingat utang-piutang tanpa biaya langganan.</span><span data-lang="en" hidden>Designed cash-flow summaries, real-time profit-and-loss reporting, and debt reminders without a subscription fee.</span></p>
+              <p class="project-role"><strong><span data-lang="id">Peran:</span><span data-lang="en" hidden>Role:</span></strong> Product Creator · VS Code, Claude</p>
+              <a class="project-link" href="https://github.com/arthermaladz/MuhammadArtherMaladz-Business-Financial-App" target="_blank" rel="noopener noreferrer"><span data-lang="id">Lihat repositori</span><span data-lang="en" hidden>View repository</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience and recognition -->
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <div><p class="eyebrow"><span data-lang="id">Belajar bersama tim</span><span data-lang="en" hidden>Growing with a team</span></p><h2 id="experience-title"><span data-lang="id">Pengalaman</span><span data-lang="en" hidden>Experience</span></h2></div>
+          <p class="section-intro"><span data-lang="id">Menyatukan komunikasi, kreativitas, dan koordinasi untuk menjangkau komunitas kampus.</span><span data-lang="en" hidden>Bringing communication, creativity, and coordination together to reach the campus community.</span></p>
+        </div>
+        <div class="experience-layout">
+          <article class="panel experience-card reveal">
+            <div class="timeline-mark" aria-hidden="true"></div>
+            <div>
+              <p class="experience-date"><span data-lang="id">2 periode · Kegiatan 2026</span><span data-lang="en" hidden>2 terms · 2026 event</span></p>
+              <h3><span data-lang="id">Anggota Departemen Kominfo</span><span data-lang="en" hidden>Communications &amp; Information Member</span></h3>
+              <p class="experience-org"><span data-lang="id">Himpunan Mahasiswa Bisnis Digital</span><span data-lang="en" hidden>Digital Business Student Association</span></p>
+              <ul class="experience-points">
+                <li><span data-lang="id">Memimpin pelaksanaan Promosi Mahasiswa Baru 2026 sebagai Ketua Pelaksana; mengoordinasikan alur acara, tim, dan materi promosi.</span><span data-lang="en" hidden>Led the 2026 new-student promotion event as Event Chair, coordinating the program, team, and promotional materials.</span></li>
+                <li><span data-lang="id">Merancang dan memproduksi 5 konten kampanye digital untuk Instagram dan TikTok, dari pra-acara hingga liputan langsung.</span><span data-lang="en" hidden>Created 5 digital campaign assets for Instagram and TikTok, from pre-event promotion to live coverage.</span></li>
+                <li><span data-lang="id">Mengelola dokumentasi visual dan arsip digital untuk publikasi serta laporan pertanggungjawaban program kerja.</span><span data-lang="en" hidden>Managed visual documentation and digital archives for publication and organizational reporting.</span></li>
+              </ul>
+            </div>
+          </article>
+          <article class="panel award-card reveal">
+            <span class="award-icon" aria-hidden="true">✦</span>
+            <p class="project-kicker"><span data-lang="id">Prestasi</span><span data-lang="en" hidden>Recognition</span></p>
+            <h3><span data-lang="id">Juara 2 Basket Putra</span><span data-lang="en" hidden>2nd Place, Men's Basketball</span></h3>
+            <p><span data-lang="id">Badan Eksekutif Mahasiswa · 2026</span><span data-lang="en" hidden>Student Executive Board · 2026</span></p>
+            <a class="project-link" href="https://drive.google.com/file/d/1FmoVaU4c0dXxsKSvTMkCHr7Nm6Hhch2g/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><span data-lang="id">Lihat sertifikat</span><span data-lang="en" hidden>View certificate</span><span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-panel reveal">
+        <p class="eyebrow"><span data-lang="id">Punya ide menarik?</span><span data-lang="en" hidden>Have an interesting idea?</span></p>
+        <h2 id="contact-title"><span data-lang="id">Mari buat sesuatu yang berdampak.</span><span data-lang="en" hidden>Let's build something meaningful.</span></h2>
+        <p class="contact-copy"><span data-lang="id">Terbuka untuk kesempatan magang, proyek kolaborasi, dan percakapan tentang produk digital, data, atau pemasaran.</span><span data-lang="en" hidden>Open to internships, collaborative projects, and conversations about digital products, data, or marketing.</span></p>
+        <div class="contact-links" aria-label="Media sosial" data-label-id="Media sosial" data-label-en="Social media">
+          <a href="https://www.linkedin.com/in/muhammadarthermaladz/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/arthermaladz" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/arthermldz/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+          <a href="https://www.tiktok.com/@tergoter" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
+          <a href="https://wa.me/6287865820647?s=t" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="email-line" href="mailto:muhammadarthermaladz@gmail.com">muhammadarthermaladz@gmail.com</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer wrap">
+    <p>© Muhammad Arther Maladz · Portfolio</p>
+    <p class="footer-note"><span data-lang="id">Dirancang dengan rasa ingin tahu di Kuningan, Jawa Barat.</span><span data-lang="en" hidden>Made with curiosity in Kuningan, West Java.</span></p>
+  </footer>
+
+  <script>
+    // Language, theme, typing headline, and lightweight scroll reveal.
+    document.documentElement.classList.add("js");
+
+    const languageButton = document.getElementById("language-toggle");
+    const themeButton = document.getElementById("theme-toggle");
+    const typedStrings = {
+      id: "mengubah data & riset UI/UX menjadi strategi Digital Marketing terukur.",
+      en: "turning data & UI/UX research into measurable digital marketing strategies."
+    };
+    let activeLanguage = "id";
+    let typingTimer;
+
+    function typeHeadline(language) {
+      window.clearTimeout(typingTimer);
+      const target = document.getElementById(language === "id" ? "typed-id" : "typed-en");
+      const text = typedStrings[language];
+      target.textContent = "";
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        target.textContent = text;
+        return;
+      }
+      let index = 0;
+      function addCharacter() {
+        target.textContent = text.slice(0, index);
+        index += 1;
+        if (index <= text.length) typingTimer = window.setTimeout(addCharacter, 26);
+      }
+      addCharacter();
+    }
+
+    function setLanguage(language) {
+      activeLanguage = language;
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-lang]").forEach((element) => {
+        element.hidden = element.dataset.lang !== language;
+      });
+      document.querySelectorAll("[data-label-id][data-label-en]").forEach((element) => {
+        element.setAttribute("aria-label", language === "id" ? element.dataset.labelId : element.dataset.labelEn);
+      });
+      languageButton.textContent = language === "id" ? "EN" : "ID";
+      languageButton.setAttribute("aria-label", language === "id" ? "Switch language to English" : "Ganti bahasa ke Bahasa Indonesia");
+      document.documentElement.querySelector('meta[property="og:locale"]').content = language === "id" ? "id_ID" : "en_US";
+      themeButton.setAttribute("aria-label", language === "id"
+        ? (document.documentElement.dataset.theme === "dark" ? "Aktifkan tema terang" : "Aktifkan tema gelap")
+        : (document.documentElement.dataset.theme === "dark" ? "Switch to light theme" : "Switch to dark theme"));
+      document.title = language === "id"
+        ? "Muhammad Arther Maladz — Mahasiswa Bisnis Digital | Data, UI/UX & Digital Marketing"
+        : "Muhammad Arther Maladz — Digital Business Student | Data, UI/UX & Digital Marketing";
+      document.querySelector('meta[name="description"]').content = language === "id"
+        ? "Portofolio Muhammad Arther Maladz, mahasiswa Bisnis Digital dengan keahlian data, UI/UX, dan Digital Marketing. Lihat proyek & pengalaman terbaru."
+        : "Portfolio of Muhammad Arther Maladz, a Digital Business student working across data analysis, UI/UX design, and digital marketing.";
+      typeHeadline(language);
+    }
+
+    languageButton.addEventListener("click", () => setLanguage(activeLanguage === "id" ? "en" : "id"));
+    themeButton.addEventListener("click", () => {
+      const isDark = document.documentElement.dataset.theme !== "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      themeButton.setAttribute("aria-label", activeLanguage === "id"
+        ? (isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap")
+        : (isDark ? "Switch to light theme" : "Switch to dark theme"));
+      document.querySelector('meta[name="theme-color"]').content = isDark ? "#0b1220" : "#f6f8fc";
+    });
+
+    const portrait = document.querySelector(".portrait-inner img");
+    portrait.addEventListener("error", () => document.getElementById("portrait-frame").classList.add("no-image"));
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("is-visible"));
+    }
+
+    typeHeadline(activeLanguage);
+  </script>
+</body>
+</html>

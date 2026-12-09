@@ -367,86 +367,17 @@
     .project-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow); }
     .project-art {
       position: relative;
-      display: grid;
-      height: 195px;
+      display: block;
+      aspect-ratio: 2.1;
       overflow: hidden;
-      place-items: center;
       background: linear-gradient(145deg, #eaf1ff, #f8fbff);
     }
     html[data-theme="dark"] .project-art { background: linear-gradient(145deg, #1a2e4d, #17243a); }
-    .project-art::before, .project-art::after { position: absolute; border-radius: 50%; content: ""; }
-    .project-art::before { top: -50px; right: -20px; width: 170px; aspect-ratio: 1; background: rgba(37, 99, 235, .1); }
-    .project-art::after { bottom: -90px; left: -35px; width: 190px; aspect-ratio: 1; border: 1px solid rgba(37, 99, 235, .19); }
-    .art-label {
-      position: absolute;
-      z-index: 2;
-      top: 14px;
-      left: 14px;
-      border: 1px solid rgba(255,255,255,.55);
-      border-radius: 999px;
-      padding: 5px 9px;
-      background: rgba(255,255,255,.76);
-      color: #334155;
-      font-size: .65rem;
-      font-weight: 800;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      backdrop-filter: blur(8px);
-    }
-    .mock-window {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      width: 72%;
-      min-height: 118px;
-      flex-direction: column;
-      gap: 11px;
-      border: 1px solid rgba(15, 23, 42, .09);
-      border-radius: 15px;
-      padding: 14px;
-      background: rgba(255,255,255,.9);
-      box-shadow: 0 14px 32px rgba(15,23,42,.12);
-      color: #0f172a;
-    }
-    .mock-top { display: flex; align-items: center; justify-content: space-between; }
-    .mock-title { font-family: var(--font-display); font-size: .7rem; font-weight: 800; }
-    .mock-dots { display: flex; gap: 4px; }
-    .mock-dots i { width: 5px; height: 5px; border-radius: 50%; background: #cbd5e1; }
-    .nutrition-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .nutrition-stats span { height: 35px; border-radius: 8px; background: #eef4ff; }
-    .nutrition-stats span:nth-child(2) { background: #e7f8ef; }
-    .nutrition-stats span:nth-child(3) { background: #fff4dc; }
-    .food-row { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: .53rem; }
-    .food-row i { width: 21px; height: 21px; border-radius: 7px; background: #dbeafe; }
+    .project-screenshot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     .coffee-art { background: linear-gradient(140deg, #f6eee7, #fffaf5); }
     html[data-theme="dark"] .coffee-art { background: linear-gradient(140deg, #392d29, #282229); }
-    .coffee-art::before { background: rgba(166, 112, 74, .13); }
-    .coffee-cup {
-      position: relative;
-      z-index: 1;
-      width: 91px;
-      height: 81px;
-      border: 7px solid #fff;
-      border-radius: 10px 10px 35px 35px;
-      background: linear-gradient(160deg, #b97848, #5b3325);
-      box-shadow: 0 15px 25px rgba(71, 44, 32, .2);
-    }
-    .coffee-cup::before { position: absolute; top: 10px; right: -28px; width: 26px; height: 31px; border: 6px solid #fff; border-left: 0; border-radius: 0 18px 18px 0; content: ""; }
-    .coffee-cup::after { position: absolute; top: -22px; left: 16px; width: 35px; height: 25px; border: 2px solid rgba(255,255,255,.75); border-bottom: 0; border-radius: 50%; content: ""; }
     .finance-art { background: linear-gradient(140deg, #e9f8f2, #f8fffb); }
     html[data-theme="dark"] .finance-art { background: linear-gradient(140deg, #1b3934, #172a33); }
-    .finance-art::before { background: rgba(16, 185, 129, .13); }
-    .finance-window { width: 74%; min-height: 126px; }
-    .finance-summary { display: flex; justify-content: space-between; align-items: end; }
-    .finance-total { color: #64748b; font-size: .55rem; }
-    .finance-total strong { display: block; color: #0f172a; font-family: var(--font-display); font-size: .9rem; }
-    .finance-bars { display: flex; height: 40px; align-items: end; gap: 6px; }
-    .finance-bars i { flex: 1; border-radius: 4px 4px 1px 1px; background: #9de3c5; }
-    .finance-bars i:nth-child(1) { height: 43%; }
-    .finance-bars i:nth-child(2) { height: 72%; }
-    .finance-bars i:nth-child(3) { height: 54%; }
-    .finance-bars i:nth-child(4) { height: 91%; background: #34c58b; }
-    .finance-bars i:nth-child(5) { height: 66%; }
     .project-content { padding: 22px 21px 20px; }
     .project-kicker { margin-bottom: 8px; color: var(--accent); font-size: .69rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .project-content h3 { margin-bottom: 10px; font-size: 1.12rem; letter-spacing: -.04em; line-height: 1.3; }
@@ -584,7 +515,6 @@
       .section-intro { max-width: 550px; }
       .about-grid, .skills-layout, .experience-layout { grid-template-columns: 1fr; }
       .project-grid { grid-template-columns: 1fr; gap: 15px; }
-      .project-art { height: 185px; }
       .project-content { padding: 20px; }
       .project-content > p { min-height: 0; }
       .contact-section { padding-top: 65px; }
@@ -773,13 +703,8 @@
         </div>
         <div class="project-grid">
           <article class="project-card reveal">
-            <div class="project-art nutrition-art" role="img" aria-label="Pratinjau konsep dashboard NutriPulse" data-label-id="Pratinjau konsep dashboard NutriPulse" data-label-en="NutriPulse dashboard concept preview">
-              <span class="art-label"><span data-lang="id">Pratinjau konsep</span><span data-lang="en" hidden>Concept preview</span></span>
-              <div class="mock-window" aria-hidden="true">
-                <div class="mock-top"><span class="mock-title">nutripulse</span><span class="mock-dots"><i></i><i></i><i></i></span></div>
-                <div class="nutrition-stats"><span></span><span></span><span></span></div>
-                <div class="food-row"><i></i><span>Daily nutrition journal</span></div>
-              </div>
+            <div class="project-art nutrition-art">
+              <img class="project-screenshot" src="assets/proyek1.png" alt="Tangkapan layar dashboard NutriPulse dengan ringkasan kalori dan kalkulator gizi" data-alt-id="Tangkapan layar dashboard NutriPulse dengan ringkasan kalori dan kalkulator gizi" data-alt-en="Screenshot of the NutriPulse dashboard with a calorie summary and nutrition calculator" width="1346" height="637" loading="lazy" decoding="async">
             </div>
             <div class="project-content">
               <p class="project-kicker">Product design · Health tech</p>
@@ -792,9 +717,8 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="project-art coffee-art" role="img" aria-label="Pratinjau konsep pemesanan Kalandra Coffee" data-label-id="Pratinjau konsep pemesanan Kalandra Coffee" data-label-en="Kalandra Coffee ordering concept preview">
-              <span class="art-label"><span data-lang="id">Pratinjau konsep</span><span data-lang="en" hidden>Concept preview</span></span>
-              <div class="coffee-cup" aria-hidden="true"></div>
+            <div class="project-art coffee-art">
+              <img class="project-screenshot" src="assets/proyek2.png" alt="Tangkapan layar beranda pemesanan Kalandra Coffee dengan promo kopi" data-alt-id="Tangkapan layar beranda pemesanan Kalandra Coffee dengan promo kopi" data-alt-en="Screenshot of the Kalandra Coffee ordering home page with a coffee promotion" width="1351" height="638" loading="lazy" decoding="async">
             </div>
             <div class="project-content">
               <p class="project-kicker">Product design · E-commerce</p>
@@ -807,13 +731,8 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="project-art finance-art" role="img" aria-label="Pratinjau konsep dashboard Business Financial" data-label-id="Pratinjau konsep dashboard Business Financial" data-label-en="Business Financial dashboard concept preview">
-              <span class="art-label"><span data-lang="id">Pratinjau konsep</span><span data-lang="en" hidden>Concept preview</span></span>
-              <div class="mock-window finance-window" aria-hidden="true">
-                <div class="mock-top"><span class="mock-title">business financial</span><span class="mock-dots"><i></i><i></i><i></i></span></div>
-                <div class="finance-summary"><span class="finance-total"><span data-lang="id">Arus kas</span><span data-lang="en" hidden>Cash flow</span><strong>Overview</strong></span><span class="finance-total">↗</span></div>
-                <div class="finance-bars"><i></i><i></i><i></i><i></i><i></i></div>
-              </div>
+            <div class="project-art finance-art">
+              <img class="project-screenshot" src="assets/proyek3.png" alt="Tangkapan layar dashboard Finance Manager dengan ringkasan saldo dan arus kas" data-alt-id="Tangkapan layar dashboard Finance Manager dengan ringkasan saldo dan arus kas" data-alt-en="Screenshot of the Finance Manager dashboard showing balance and cash flow summaries" width="1357" height="696" loading="lazy" decoding="async">
             </div>
             <div class="project-content">
               <p class="project-kicker">Product creation · Fintech</p>
@@ -923,6 +842,9 @@
       });
       document.querySelectorAll("[data-label-id][data-label-en]").forEach((element) => {
         element.setAttribute("aria-label", language === "id" ? element.dataset.labelId : element.dataset.labelEn);
+      });
+      document.querySelectorAll("[data-alt-id][data-alt-en]").forEach((image) => {
+        image.alt = language === "id" ? image.dataset.altId : image.dataset.altEn;
       });
       languageButton.textContent = language === "id" ? "EN" : "ID";
       languageButton.setAttribute("aria-label", language === "id" ? "Switch language to English" : "Ganti bahasa ke Bahasa Indonesia");
